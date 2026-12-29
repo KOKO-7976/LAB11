@@ -1,7 +1,7 @@
-#include <iostream>
-#include <string>
-#include <cstdlib>
-#include <ctime>
+#include<iostream>
+#include<string>
+#include<ctime>
+#include<cstdlib>
 
 using namespace std;
 
@@ -9,75 +9,73 @@ string cardNames[] = {"","A","2","3","4","5","6","7","8","9","10","J","Q","K"};
 int cardScores[] = {0,1,2,3,4,5,6,7,8,9,10,10,10,10};
 
 int drawCard(void){
-    // สุ่มเลขตั้งแต่ 1 ถึง 13
-    return rand() % 13 + 1;
+        return rand()%13 + 1;
 }
 
-int calScore(int x, int y, int z){
-    // รวมคะแนนจากไพ่ทั้ง 3 ใบ แล้วเอาเฉพาะหลักหน่วย (% 10)
-    return (cardScores[x] + cardScores[y] + cardScores[z]) % 10;
+int calScore(int x,int y,int z){
+        int score_x = cardScores[x];
+        int score_y = cardScores[y];
+        int score_z = cardScores[z];
+        return (score_x + score_y + score_z)%10;
 }
 
-int findYugiAction(int s){	
-    if(s == 9) return 2; // Yugi จะ Stay แน่นอนเมื่อคะแนนเป็น 9
-    else if(s < 6) return 1; // Yugi จะ Draw แน่นอนเมื่อคะแนนต่ำกว่า 6
-    else{
-        // คะแนน 6, 7, 8: โอกาส Draw (1) 69% และ Stay (2) 31%
-        int r = rand() % 100; // สุ่ม 0 - 99
-        if(r < 69) return 1;
-        else return 2;
-    }
+int findYugiAction(int s){        
+        if(s == 9) return 2; 
+        else if(s < 6) return 1;
+        else{
+                if(rand()%100 <= 30) return 2; // 0-30 (31 ค่า) = โอกาส Stay 31%
+                else return 1;                 // 31-99 (69 ค่า) = โอกาส Draw 69%
+        }
 }
 
 void checkWinner(int p, int y){
-    cout << "\n---------------------------------\n";
-    if(p == y)      cout << "|             Draw!!!           |"; // when p is equal to y
-    else if(p > y)  cout << "|         Player wins!!!        |"; // when p is greater than y
-    else            cout << "|          Yugi wins!!!         |"; // when p is less than y
-    cout << "\n---------------------------------\n";
+        cout << "\n---------------------------------\n";
+        if(p == y) 
+            cout <<   "|             Draw!!!           |"; 
+        else if(p > y) 
+            cout <<   "|         Player wins!!!        |"; 
+        else 
+            cout <<   "|          Yugi wins!!!         |"; 
+        cout << "\n---------------------------------\n";
 }
 
-int main(){	
-    srand(time(0));
+int main(){        
+        srand(time(0));
 
-    int playerScore, yugiScore, playerAction, yugiAction;
-    int playerCards[3] = {drawCard(), drawCard(), 0};
-    int yugiCards[3] = {drawCard(), drawCard(), 0};
-    
-    cout << "---------ORE NO TURN, DRAW!!!------------\n";
-    cout << "Your cards: " << cardNames[playerCards[0]] << " " << cardNames[playerCards[1]] << "\n";
-    playerScore = calScore(playerCards[0], playerCards[1], playerCards[2]);
-    cout << "Your score: " << playerScore << "\n";
-    
-    do{
-        cout << "(1) Destiny draw (2) Stay, SELECT: ";
-        cin >> playerAction;
-    }while(playerAction != 1 && playerAction != 2);
-    
-    if(playerAction == 1){
-        playerCards[2] = drawCard();
-        playerScore = calScore(playerCards[0], playerCards[1], playerCards[2]);
-        cout << "Player draws the 3rd card!!!" << "\n";
-        cout << "Your 3rd card: " << cardNames[playerCards[2]] << "\n";
-        cout << "Your new score: " << playerScore << "\n";
-    }
-    cout << "------------ Turn end -------------------\n\n";
-    
-    cout << "---------YUGI'S TURN, DRAW!!!------------\n";
-    cout << "Yugi's cards: " << cardNames[yugiCards[0]] << " " << cardNames[yugiCards[1]] << "\n";
-    yugiScore = calScore(yugiCards[0], yugiCards[1], yugiCards[2]);
-    cout << "Yugi's score: " << yugiScore << "\n";
-    yugiAction = findYugiAction(yugiScore);
-    
-    if(yugiAction == 1){
-        yugiCards[2] = drawCard();
-        yugiScore = calScore(yugiCards[0], yugiCards[1], yugiCards[2]);
-        cout << "Yugi draws the 3rd card!!!\n";
-        cout << "Yugi's 3rd card: " << cardNames[yugiCards[2]] << "\n";
-        cout << "Yugi's new score: " << yugiScore << "\n";
-    }
-    cout << "------------ Turn end -------------------\n";
-    
-    checkWinner(playerScore, yugiScore);
-    return 0;
+        int playerScore, yugiScore, playerAction, yugiAction;
+        int playerCards[3] = {drawCard(), drawCard(), 0};
+        int yugiCards[3] = {drawCard(), drawCard(), 0};
+        
+        cout << "---------ORE NO TURN, DRAW!!!------------\n";
+        cout << "Your cards: " << cardNames[playerCards[0]] << " " << cardNames[playerCards[1]] << "\n";
+        playerScore = calScore(playerCards[0],playerCards[1],playerCards[2]);
+        cout << "Your score: " << playerScore << "\n";
+        do{
+                cout << "(1) Destiny draw (2) Stay, SELECT: ";
+                cin >> playerAction;
+        }while(playerAction != 1 && playerAction != 2);
+        if(playerAction == 1){
+                playerCards[2] = drawCard();
+                playerScore = calScore(playerCards[0],playerCards[1],playerCards[2]);
+                cout << "Player draws the 3rd card!!!" << "\n";
+                cout << "Your 3rd card: " << cardNames[playerCards[2]] << "\n";
+                cout << "Your new score: " << playerScore << "\n";
+        }
+        cout << "------------ Turn end -------------------\n\n";
+        
+        cout << "---------YUGI'S TURN, DRAW!!!------------\n";
+        cout << "Yugi's cards: " << cardNames[yugiCards[0]] << " " << cardNames[yugiCards[1]] << "\n";
+        yugiScore = calScore(yugiCards[0],yugiCards[1],yugiCards[2]);
+        cout << "Yugi's score: " << yugiScore << "\n";
+        yugiAction = findYugiAction(yugiScore);
+        if(yugiAction == 1){
+                yugiCards[2] = drawCard();
+                yugiScore = calScore(yugiCards[0],yugiCards[1],yugiCards[2]);
+                cout << "Yugi draws the 3rd card!!!\n";
+                cout << "Yugi's 3rd card: " << cardNames[yugiCards[2]] << "\n";
+                cout << "Yugi's new score: " << yugiScore << "\n";
+        }
+        cout << "------------ Turn end -------------------\n";
+        
+        checkWinner(playerScore,yugiScore);
 }
